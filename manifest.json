@@ -1,0 +1,18 @@
+{
+  "name": "Resume Creator",
+  "short_name": "Resume Creator",
+  "description": "Create, customize, and download professional resumes in minutes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#ff416c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

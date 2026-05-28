@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff416c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff4b2b;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="16" stdDeviation="16" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <!-- Background Maskable Area -->
+  <rect width="512" height="512" rx="112" fill="#ffffff" />
+  <!-- Brand Badge Shape -->
+  <rect x="48" y="48" width="416" height="416" rx="96" fill="url(#grad)" filter="url(#shadow)" />
+  <!-- Document Icon -->
+  <path d="M192 144h128v40h-128zm0 72h128v16h-128zm0 48h128v16h-128z" fill="#ffffff" opacity="0.9" />
+  <path d="M160 112v288c0 17.6 14.4 32 32 32h128c17.6 0 32-14.4 32-32V112c0-17.6-14.4-32-32-32H192c-17.6 0-32 14.4-32 32zm32-16h128c8.8 0 16 7.2 16 16v288c0 8.8-7.2 16-16 16H192c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16z" fill="#ffffff" />
+  <!-- Pencil overlay representing 'Creation' -->
+  <path d="M336 288l48-48 32 32-48 48zm8-72l32-32 32 32-32 32z" fill="#ffffff" opacity="0.8" />
+  <path d="M304 368h48v-48z" fill="#ffffff" />
+</svg>

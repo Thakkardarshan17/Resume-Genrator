@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Creator | Antigravity</title>
+    <!-- PWA Integration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff416c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Resume Creator">
+    <link rel="apple-touch-icon" href="icon.svg">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cardo&family=Cinzel&family=Cormorant+Garamond&family=Crimson+Text&family=EB+Garamond&family=Fira+Code&family=Inconsolata&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono&family=Lato&family=Libre+Baskerville&family=Lora&family=Merriweather&family=Montserrat:wght@300;400;500;600;700&family=Nunito&family=Open+Sans&family=Oswald&family=Outfit&family=Playfair+Display&family=Poppins&family=Raleway&family=Roboto&family=Source+Code+Pro&family=Ubuntu&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <!-- Beautiful Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <!-- Pulsing Logo -->
+            <div class="splash-logo">
+                <svg viewBox="0 0 512 512" width="100" height="100">
+                    <defs>
+                        <linearGradient id="splash-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:rgba(255,255,255,0.85);stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="512" height="512" rx="112" fill="rgba(255, 255, 255, 0.15)" />
+                    <rect x="24" y="24" width="464" height="464" rx="96" fill="rgba(255, 255, 255, 0.25)" />
+                    <path d="M192 144h128v40h-128zm0 72h128v16h-128zm0 48h128v16h-128z" fill="url(#splash-grad)" />
+                    <path d="M160 112v288c0 17.6 14.4 32 32 32h128c17.6 0 32-14.4 32-32V112c0-17.6-14.4-32-32-32H192c-17.6 0-32 14.4-32 32zm32-16h128c8.8 0 16 7.2 16 16v288c0 8.8-7.2 16-16 16H192c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16z" fill="url(#splash-grad)" />
+                    <path d="M336 288l48-48 32 32-48 48zm8-72l32-32 32 32-32 32z" fill="url(#splash-grad)" opacity="0.8" />
+                    <path d="M304 368h48v-48z" fill="url(#splash-grad)" />
+                </svg>
+            </div>
+            <!-- Title & Subtitle -->
+            <h1 class="splash-title">Resume Creator</h1>
+            <p class="splash-subtitle">Crafting your professional future...</p>
+            <!-- Loading Indicator -->
+            <div class="splash-loader">
+                <div class="splash-loader-bar"></div>
+            </div>
+        </div>
+        <!-- Developer Credit -->
+        <div class="splash-developer">
+            <span class="dev-label">Developed by</span>
+            <span class="dev-name">THAKKAR DARSHAN</span>
+        </div>
+    </div>
+
+    <!-- Login & Sign Up Authentication Overlay -->
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-container">
+            <!-- Brand header inside auth card -->
+            <div class="auth-header">
+                <h2>Resume Creator</h2>
+                <p>Create, customize, and download professional resumes in minutes.</p>
+            </div>
+            
+            <!-- Auth Tab Navigation -->
+            <div class="auth-tabs">
+                <button class="auth-tab-btn active" id="tab-btn-signin">Sign In</button>
+                <button class="auth-tab-btn" id="tab-btn-signup">Create Account</button>
+            </div>
+            
+            <!-- Form 1: Sign In -->
+            <form id="form-signin" class="auth-form active">
+                <div class="auth-alert error" id="signin-alert"></div>
+                <div class="form-group-auth">
+                    <label for="signin-email">Email Address</label>
+                    <input type="email" id="signin-email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group-auth">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <label for="signin-password">Password</label>
+                        <button type="button" id="btn-forgot-password" class="btn-link" style="font-size: 0.7rem; font-weight: 600; text-transform: none; padding: 0; line-height: 1;">Forgot Password?</button>
+                    </div>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="signin-password" placeholder="Enter your password" required>
+                        <button type="button" class="btn-toggle-password" data-target="signin-password">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group-auth captcha-group">
+                    <label for="signin-captcha">Security Verification</label>
+                    <div class="captcha-container">
+                        <canvas id="captcha-canvas" width="120" height="38"></canvas>
+                        <button type="button" id="btn-refresh-captcha" class="btn-refresh-captcha" title="Refresh Captcha">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        </button>
+                    </div>
+                    <input type="text" id="signin-captcha" placeholder="Enter captcha code" required autocomplete="off">
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; margin-bottom: 0.5rem;">
+                    <input type="checkbox" id="signin-remember" style="width: auto; margin: 0; cursor: pointer;">
+                    <label for="signin-remember" style="margin: 0; font-size: 0.75rem; font-weight: 600; color: #64748b; cursor: pointer; user-select: none; text-transform: none; letter-spacing: normal;">Remember me</label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" style="margin-top: 1.25rem;">Sign In</button>
+            </form>
+            
+            <!-- Form 2: Sign Up -->
+            <form id="form-signup" class="auth-form">
+                <div class="auth-alert error" id="signup-alert"></div>
+                <div class="form-group-auth">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="e.g. John Doe" required>
+                </div>
+                <div class="form-group-auth">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group-auth">
+                    <label for="signup-password">Password</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="signup-password" placeholder="At least 8 characters" required>
+                        <button type="button" class="btn-toggle-password" data-target="signup-password">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" style="margin-top: 1.25rem;">Create Account</button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app-container">
+        <!-- Top Toolbar -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-text">
+                    <h1>Resume Creator</h1>
+                </div>
+            </div>
+            <div class="toolbar-actions">
+                <button id="btn-load-demo" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span class="btn-text">Load Sample Resume</span>
+                </button>
+                <button id="btn-clear" class="btn btn-danger">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                    <span class="btn-text">Clear All</span>
+                </button>
+
+                <button id="btn-install-app" class="btn btn-secondary" style="display: none;">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="8 12 12 16 16 12"></polyline>
+                        <line x1="12" y1="8" x2="12" y2="16"></line>
+                    </svg>
+                    <span class="btn-text">Install App</span>
+                </button>
+
+                <button id="btn-save" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    <span class="btn-text">Save Resume</span>
+                </button>
+
+                <button id="btn-export" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    <span class="btn-text">Export PDF</span>
+                </button>
+                
+                <!-- Header User Profile Trigger -->
+                <div class="user-profile-menu" id="user-menu-trigger">
+                    <img id="header-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&fit=crop&q=80" alt="Avatar">
+                    <div class="user-meta">
+                        <span class="user-name" id="header-user-name">Alex Mercer</span>
+                        <span class="user-role">Pro Account</span>
+                    </div>
+                    <svg class="chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    
+                    <!-- Dropdown Menu -->
+                    <div class="user-dropdown-card" id="user-dropdown">
+                        <button id="menu-btn-profile">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            User Dashboard
+                        </button>
+                        <button id="menu-btn-password">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            Reset Password
+                        </button>
+                        <div class="dropdown-divider"></div>
+                        <button id="menu-btn-logout">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            Log Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace split pane -->
+        <main class="app-workspace">
+            
+            <!-- Left Panel: Editor & Styling Settings -->
+            <section class="workspace-left">
+                <!-- Editor Sidebar Header / Customizations -->
+                <div class="settings-card">
+                    <h3 class="section-title-sm">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        Design & Layout Customization
+                    </h3>
+                    <div class="customization-grid">
+                        <div class="control-group">
+                            <label for="select-font">Typography</label>
+                            <select id="select-font">
+                                <!-- Sans-Serif Fonts (1-15) -->
+                                <option value="font-sans-inter" selected>Inter (Modern Sans)</option>
+                                <option value="font-sans-roboto">Roboto (Clean Sans)</option>
+                                <option value="font-sans-opensans">Open Sans (Neutral Sans)</option>
+                                <option value="font-sans-lato">Lato (Warm Sans)</option>
+                                <option value="font-sans-montserrat">Montserrat (Geometric Sans)</option>
+                                <option value="font-sans-poppins">Poppins (Friendly Sans)</option>
+                                <option value="font-sans-raleway">Raleway (Elegant Sans)</option>
+                                <option value="font-sans-nunito">Nunito (Soft Sans)</option>
+                                <option value="font-sans-ubuntu">Ubuntu (Modernist Sans)</option>
+                                <option value="font-sans-outfit">Outfit (Geometric Bold)</option>
+                                <option value="font-sans-arial">Arial (Standard Sans)</option>
+                                <option value="font-sans-helvetica">Helvetica (Swiss Classic)</option>
+                                <option value="font-sans-verdana">Verdana (Readable Sans)</option>
+                                <option value="font-sans-trebuchet">Trebuchet MS (Dynamic Sans)</option>
+                                <option value="font-sans-segoe">Segoe UI (Windows System)</option>
+                                
+                                <!-- Serif Fonts (16-30) -->
+                                <option value="font-serif-merriweather">Merriweather (Readability Serif)</option>
+                                <option value="font-serif-lora">Lora (Contemporary Serif)</option>
+                                <option value="font-serif-playfair">Playfair Display (Elegant Serif)</option>
+                                <option value="font-serif-georgia">Georgia (Classic Editorial)</option>
+                                <option value="font-serif-times">Times New Roman (Academic Classic)</option>
+                                <option value="font-serif-garamond">Garamond (Ornate Literary)</option>
+                                <option value="font-serif-cambria">Cambria (Office Standard)</option>
+                                <option value="font-serif-bookman">Bookman (Warm Editorial)</option>
+                                <option value="font-serif-palatino">Palatino (Calligraphic Serif)</option>
+                                <option value="font-serif-baskerville">Baskerville (Traditional English)</option>
+                                <option value="font-serif-didot">Didot (High-Fashion Serif)</option>
+                                <option value="font-serif-crimson">Crimson Text (Book Serif)</option>
+                                <option value="font-serif-ebgaramond">EB Garamond (Historical Serif)</option>
+                                <option value="font-serif-cormorant">Cormorant Garamond (Fine Serif)</option>
+                                <option value="font-serif-cardo">Cardo (Classic Academic)</option>
+                                
+                                <!-- Monospace & Code Fonts (31-38) -->
+                                <option value="font-mono-courier">Courier New (Typewriter Code)</option>
+                                <option value="font-mono-consolas">Consolas (Clean Coding)</option>
+                                <option value="font-mono-jetbrains">JetBrains Mono (Developer Focused)</option>
+                                <option value="font-mono-inconsolata">Inconsolata (Beautiful Monospace)</option>
+                                <option value="font-mono-firacode">Fira Code (Typographic Ligatures)</option>
+                                <option value="font-mono-sourcecode">Source Code Pro (Adobe Coding)</option>
+                                <option value="font-mono-monaco">Monaco (Mac Classic Mono)</option>
+                                <option value="font-mono-sfmono">SF Mono (Apple System Mono)</option>
+                                
+                                <!-- Premium Mixed Pairs (39-50) -->
+                                <option value="font-pair-playfair-inter">Playfair + Inter (Creative Editorial)</option>
+                                <option value="font-pair-merriweather-roboto">Merriweather + Roboto (Classic Technical)</option>
+                                <option value="font-pair-lora-opensans">Lora + Open Sans (Academic Balanced)</option>
+                                <option value="font-pair-montserrat-lato">Montserrat + Lato (Vibrant Modern)</option>
+                                <option value="font-pair-oswald-montserrat">Oswald + Montserrat (Bold Accent)</option>
+                                <option value="font-pair-cinzel-georgia">Cinzel + Georgia (Ornate Professional)</option>
+                                <option value="font-pair-georgia-garamond">Georgia + Garamond (Traditional Balanced)</option>
+                                <option value="font-pair-ptserif-ptsans">Pt Serif + Pt Sans (balanced Corporate)</option>
+                                <option value="font-pair-baskerville-sourcesans">Libre Baskerville + Source Sans</option>
+                                <option value="font-pair-raleway-nunito">Raleway + Nunito (Warm Creative)</option>
+                                <option value="font-pair-cormorant-lora">Cormorant + Lora (Elegant Literary)</option>
+                                <option value="font-pair-outfit-inter">Outfit + Inter (Geometric Tech)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="select-theme">Accent Color</label>
+                            <select id="select-theme">
+                                <option value="theme-navy">Corporate Navy</option>
+                                <option value="theme-emerald">Modern Emerald</option>
+                                <option value="theme-slate">Sleek Slate</option>
+                                <option value="theme-burgundy">Executive Burgundy</option>
+                                <option value="theme-bronze">Classic Bronze</option>
+                                <option value="theme-rose" selected>Vibrant Rose (Sunset)</option>
+                                <option value="theme-amethyst">Royal Amethyst</option>
+                                <option value="theme-midnight">Midnight Indigo</option>
+                                <option value="theme-pine">Forest Pine</option>
+                                <option value="theme-charcoal">Charcoal Ash</option>
+                                <option value="theme-ochre">Golden Ochre</option>
+                                <option value="theme-teal">Teal Ocean</option>
+                                <option value="theme-orange">Burnt Orange</option>
+                                <option value="theme-coral">Coral Sunset</option>
+                                <option value="theme-lavender">Soft Lavender</option>
+                                <option value="theme-sage">Sage Green</option>
+                                <option value="theme-plum">Plum Velvet</option>
+                                <option value="theme-steel">Steel Blue</option>
+                                <option value="theme-dusty-rose">Dusty Rose</option>
+                                <option value="theme-mustard">Mustard Seed</option>
+                                <option value="theme-crimson">Crimson Reserve</option>
+                                <option value="theme-terracotta">Terracotta Clay</option>
+                                <option value="theme-olive">Olive Branch</option>
+                                <option value="theme-sky">Skyline Blue</option>
+                                <option value="theme-royal-blue">Royal Sapphire</option>
+                                <option value="theme-violet">Violet Velvet</option>
+                                <option value="theme-orchid">Orchid Blush</option>
+                                <option value="theme-sandstone">Sandstone Beige</option>
+                                <option value="theme-moss">Mossy Grove</option>
+                                <option value="theme-cinnamon">Cinnamon Bark</option>
+                                <option value="theme-lilac">Lilac Mist</option>
+                                <option value="theme-copper">Copper Lustre</option>
+                                <option value="theme-peacock">Peacock Blue</option>
+                                <option value="theme-honey">Honey Nectar</option>
+                                <option value="theme-fir">Forest Fir</option>
+                                <option value="theme-slate-blue">Slate Blue</option>
+                                <option value="theme-apricot">Apricot Glow</option>
+                                <option value="theme-espresso">Rich Espresso</option>
+                                <option value="theme-grape">Grape Soda</option>
+                                <option value="theme-ocean">Ocean Deep</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="select-spacing">Spacing Density</label>
+                            <select id="select-spacing">
+                                <option value="spacing-compact">Compact</option>
+                                <option value="spacing-normal" selected>Normal</option>
+                                <option value="spacing-relaxed">Relaxed</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="select-layout">Resume Template</label>
+                            <select id="select-layout">
+                                <option value="layout-standard" selected>Standard Chronological</option>
+                                <option value="layout-sidebar">Sidebar Clean Accent</option>
+                                <option value="layout-modern">Modern Header Grid</option>
+                                <option value="layout-minimalist">Minimalist Clean</option>
+                                <option value="layout-executive">Executive Corporate</option>
+                                <option value="layout-creative-left">Creative Left Column</option>
+                                <option value="layout-creative-right">Creative Right Column</option>
+                                <option value="layout-bold-header">Bold Header Slate</option>
+                                <option value="layout-academic">Academic CV</option>
+                                <option value="layout-tech-grid">Tech Grid</option>
+                                <option value="layout-elegant">Elegant Serif</option>
+                                <option value="layout-compact">Compact Functional</option>
+                                <option value="layout-hybrid">Hybrid Split</option>
+                                <option value="layout-deco">Deco Graphic</option>
+                                <option value="layout-infographic">Infographic Timeline</option>
+                                <option value="layout-modern-minimalist">Asymmetric Modernist</option>
+                                <option value="layout-corporate-navy">Corporate Navy Classic</option>
+                                <option value="layout-dev-tech">Developer Tag-focused</option>
+                                <option value="layout-exec-accent">Executive Left-Border Accent</option>
+                                <option value="layout-asymmetric">Asymmetric Split-Footer</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="select-bg">Workspace Bg</label>
+                            <select id="select-bg">
+                                <option value="bg-default" selected>Theme Default</option>
+                                <option value="bg-pink">Soft Rose Pink</option>
+                                <option value="bg-blue">Pastel Ice Blue</option>
+                                <option value="bg-green">Mint Sage Green</option>
+                                <option value="bg-cream">Warm Cream Sand</option>
+                                <option value="bg-dark">Midnight Onyx</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="select-divider">Section Divider</label>
+                            <select id="select-divider">
+                                <option value="div-solid" selected>Solid Thin</option>
+                                <option value="div-double">Double Thin</option>
+                                <option value="div-dots">Dots Accent</option>
+                                <option value="div-bold">Bold Bar</option>
+                                <option value="div-none">None</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Accordions -->
+                <div class="accordion-container">
+                    
+                    <!-- 1. Personal Details -->
+                    <div class="accordion-item active" data-section="personal">
+                        <button class="accordion-header">
+                            <span class="number">1</span> Personal & Contact Details
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="form-grid">
+                                <div class="field-full">
+                                    <label>Profile Picture</label>
+                                    <div class="profile-pic-editor-wrapper">
+                                        <div class="profile-pic-preview-wrap">
+                                            <img id="personal-avatar-preview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394a3b8'><rect width='100%25' height='100%25' fill='%23f1f5f9'/><path d='M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z'/></svg>" alt="Profile Preview">
+                                        </div>
+                                        <div class="profile-pic-controls">
+                                            <div class="profile-pic-buttons">
+                                                <button type="button" id="btn-upload-personal-avatar" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;">
+                                                    <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:4px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                                    Upload
+                                                </button>
+                                                <button type="button" id="btn-remove-personal-avatar" class="btn btn-danger" style="padding: 0.35rem 0.75rem; font-size: 0.75rem;">Remove</button>
+                                            </div>
+                                            <div class="checkbox-group" style="display:flex; align-items:center; margin-top:0.4rem;">
+                                                <input type="checkbox" id="personal-input-includePhoto" checked style="width:auto; margin-right:0.4rem; cursor:pointer;">
+                                                <label for="personal-input-includePhoto" style="display:inline; text-transform:none; font-weight:normal; margin-bottom:0; cursor:pointer; font-size:0.75rem;">
+                                                    Show on resume
+                                                </label>
+                                            </div>
+                                            <div class="photo-size-control" style="margin-top:0.5rem; display:flex; flex-direction:column; gap:0.15rem;">
+                                                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem; color:var(--app-text-muted);">
+                                                    <span>Photo Size:</span>
+                                                    <span id="photo-size-value">80px</span>
+                                                </div>
+                                                <input type="range" id="personal-input-photoSize" min="50" max="150" value="80" step="5" style="width:100%; height:4px; cursor:pointer; accent-color:var(--app-accent);">
+                                            </div>
+                                        </div>
+                                        <input type="file" id="personal-avatar-file-input" accept="image/*" style="display:none;">
+                                    </div>
+                                </div>
+                                <div class="field-full">
+                                    <label for="input-fullName">Full Name</label>
+                                    <input type="text" id="input-fullName" placeholder="e.g. John Doe">
+                                </div>
+                                <div class="field-full">
+                                    <label for="input-jobTitle">Target Job Title</label>
+                                    <input type="text" id="input-jobTitle" placeholder="e.g. Senior Software Architect">
+                                </div>
+                                <div>
+                                    <label for="input-email">Email Address</label>
+                                    <input type="email" id="input-email" placeholder="e.g. johndoe@gmail.com">
+                                </div>
+                                <div>
+                                    <label for="input-phone">Phone Number</label>
+                                    <div class="phone-input-wrapper">
+                                        <select id="select-country-code" class="country-code-select">
+                                            <option value="+91" selected>🇮🇳 +91</option>
+                                        </select>
+                                        <input type="tel" id="input-phone" placeholder="e.g. 9876543210" maxlength="10" pattern="[0-9]{10}">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="input-location">Location</label>
+                                    <input type="text" id="input-location" placeholder="e.g. San Francisco, CA">
+                                </div>
+                                <div>
+                                    <label for="input-linkedin">LinkedIn Profile URL</label>
+                                    <input type="text" id="input-linkedin" placeholder="e.g. linkedin.com/in/johndoe">
+                                </div>
+                                <div class="field-full">
+                                    <label for="input-website">Portfolio/Website URL</label>
+                                    <input type="text" id="input-website" placeholder="e.g. johndoe.dev">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Summary -->
+                    <div class="accordion-item" data-section="summary">
+                        <button class="accordion-header">
+                            <span class="number">2</span> Professional Summary
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="coach-warning" id="summary-warning"></div>
+                            <label for="input-summary">Summary (Paragraph format, 3-4 sentences)</label>
+                            <textarea id="input-summary" rows="4" placeholder="Briefly describe your career focus, top qualifications, and value proposition. Use active verbs and quantify major accomplishments. Avoid personal pronouns."></textarea>
+                            <div class="field-help">Tips: Avoid starter clichés like "Results-driven professional..." and instead start directly with your experience level and key skills (e.g. "Senior software architect with 8+ years leading large-scale cloud infrastructure...").</div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Work Experience -->
+                    <div class="accordion-item" data-section="experience">
+                        <button class="accordion-header">
+                            <span class="number">3</span> Work Experience
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div id="experience-list" class="dynamic-list">
+                                <!-- Experience items added dynamically -->
+                            </div>
+                            <button id="btn-add-experience" class="btn btn-outline btn-full">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Work Experience
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Education -->
+                    <div class="accordion-item" data-section="education">
+                        <button class="accordion-header">
+                            <span class="number">4</span> Education
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div id="education-list" class="dynamic-list">
+                                <!-- Education items added dynamically -->
+                            </div>
+                            <button id="btn-add-education" class="btn btn-outline btn-full">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Education Entry
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. Skills -->
+                    <div class="accordion-item" data-section="skills">
+                        <button class="accordion-header">
+                            <span class="number">5</span> Technical & Core Skills
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="form-grid">
+                                <div class="field-full">
+                                    <label for="input-skills-tech">Technical/Hard Skills (comma-separated)</label>
+                                    <input type="text" id="input-skills-tech" placeholder="e.g. React, Python, AWS Cloud, Kubernetes, System Design">
+                                </div>
+                                <div class="field-full">
+                                    <label for="input-skills-tools">Tools & Technologies (comma-separated)</label>
+                                    <input type="text" id="input-skills-tools" placeholder="e.g. Docker, Git, VS Code, JIRA, Figma">
+                                </div>
+                                <div class="field-full">
+                                    <label for="input-skills-soft">Methodologies & Core Competencies (comma-separated)</label>
+                                    <input type="text" id="input-skills-soft" placeholder="e.g. Agile Scrum, Cross-functional Leadership, Data Analysis">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Projects -->
+                    <div class="accordion-item" data-section="projects">
+                        <button class="accordion-header">
+                            <span class="number">6</span> Key Projects
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div id="projects-list" class="dynamic-list">
+                                <!-- Projects added dynamically -->
+                            </div>
+                            <button id="btn-add-project" class="btn btn-outline btn-full">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Key Project
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7. Certifications -->
+                    <div class="accordion-item" data-section="certifications">
+                        <button class="accordion-header">
+                            <span class="number">7</span> Certifications
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div id="certifications-list" class="dynamic-list">
+                                <!-- Certifications added dynamically -->
+                            </div>
+                            <button id="btn-add-certification" class="btn btn-outline btn-full">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Certification
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 8. Awards -->
+                    <div class="accordion-item" data-section="awards">
+                        <button class="accordion-header">
+                            <span class="number">8</span> Honors & Awards
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div id="awards-list" class="dynamic-list">
+                                <!-- Awards added dynamically -->
+                            </div>
+                            <button id="btn-add-award" class="btn btn-outline btn-full">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Honor/Award
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 9. Volunteer Work -->
+                    <div class="accordion-item" data-section="volunteer">
+                        <button class="accordion-header">
+                            <span class="number">9</span> Volunteer Work
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div id="volunteer-list" class="dynamic-list">
+                                <!-- Volunteer items added dynamically -->
+                            </div>
+                            <button id="btn-add-volunteer" class="btn btn-outline btn-full">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Volunteer Entry
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 10. Languages -->
+                    <div class="accordion-item" data-section="languages">
+                        <button class="accordion-header">
+                            <span class="number">10</span> Languages
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div id="languages-list" class="dynamic-list">
+                                <!-- Languages added dynamically -->
+                            </div>
+                            <button id="btn-add-language" class="btn btn-outline btn-full">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Language
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 11. Publications -->
+                    <div class="accordion-item" data-section="publications">
+                        <button class="accordion-header">
+                            <span class="number">11</span> Publications
+                            <svg class="chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </button>
+                        <div class="accordion-content">
+                            <div id="publications-list" class="dynamic-list">
+                                <!-- Publications added dynamically -->
+                            </div>
+                            <button id="btn-add-publication" class="btn btn-outline btn-full">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Publication
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Right Panel: Resume live preview sheet -->
+            <section class="workspace-right">
+                <div class="preview-actions">
+                    <span class="zoom-label">Preview Zoom:</span>
+                    <button id="btn-zoom-out" class="btn btn-icon">-</button>
+                    <span id="zoom-value">100%</span>
+                    <button id="btn-zoom-in" class="btn btn-icon">+</button>
+                </div>
+                <!-- Interactive sheet workspace -->
+                <div class="paper-container">
+                    <div id="resume-sheet" class="resume-sheet font-sans theme-rose spacing-normal layout-standard">
+                        <!-- Instantiated by JS -->
+                    </div>
+                </div>
+            </section>
+
+
+        </main>
+        <!-- Mobile Viewport Navigation Tab Bar -->
+        <div class="mobile-nav-bar" id="mobile-workspace-nav">
+            <button class="mobile-nav-btn active" id="btn-mobile-edit">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4z"></path>
+                </svg>
+                <span>Edit Form</span>
+            </button>
+            <button class="mobile-nav-btn" id="btn-mobile-preview">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Live Preview</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div class="modal-overlay" id="dashboard-modal">
+        <div class="modal-container">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h3>User Dashboard & Settings</h3>
+                <button class="btn-close-modal" id="btn-close-dashboard">×</button>
+            </div>
+            
+            <!-- Modal Content Split -->
+            <div class="modal-body-split">
+                <!-- Left Sidebar Navigation -->
+                <aside class="modal-sidebar">
+                    <button class="modal-tab-btn active" data-tab="tab-profile">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        Edit Profile
+                    </button>
+                    <button class="modal-tab-btn" data-tab="tab-security">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        Security & Password
+                    </button>
+                    <button class="modal-tab-btn" data-tab="tab-stats">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        Account Stats
+                    </button>
+                </aside>
+                
+                <!-- Right Form Contents -->
+                <div class="modal-content-area">
+                    
+                    <!-- Tab 1: Edit Profile -->
+                    <div class="modal-tab-content active" id="tab-profile">
+                        <div class="profile-header-edit">
+                            <!-- Avatar Drag/Drop Upload -->
+                            <div class="avatar-uploader-container">
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                                    <div class="avatar-preview-wrap">
+                                        <img id="modal-avatar-preview" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&fit=crop&q=80" alt="Avatar Preview">
+                                    </div>
+                                    <button type="button" id="btn-remove-avatar" class="btn-link" style="color: var(--app-danger); font-size: 0.725rem; font-weight: 700; padding: 0; text-transform: uppercase; letter-spacing: 0.025em;">Remove Photo</button>
+                                </div>
+                                <div class="uploader-dropzone" id="avatar-dropzone">
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                    <span>Drag photo here or <strong>browse</strong></span>
+                                    <input type="file" id="avatar-file-input" accept="image/*" style="display:none;">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid" style="margin-top: 1rem;">
+                            <div>
+                                <label for="db-input-firstName">First Name</label>
+                                <input type="text" id="db-input-firstName" value="Alex">
+                            </div>
+                            <div>
+                                <label for="db-input-lastName">Last Name</label>
+                                <input type="text" id="db-input-lastName" value="Mercer">
+                            </div>
+                            <div class="field-full">
+                                <label for="db-input-email">Email Address</label>
+                                <input type="email" id="db-input-email" value="alex.mercer@cloudtech.io">
+                            </div>
+                            <div class="field-full">
+                                <label for="db-input-jobTitle">Job Title</label>
+                                <input type="text" id="db-input-jobTitle" value="Senior Cloud Solutions Architect">
+                            </div>
+                            <div class="field-full photo-size-control" style="margin-top:0.4rem; display:flex; flex-direction:column; gap:0.2rem;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--app-text-muted);">
+                                    <span>Photo Size:</span>
+                                    <span id="db-photo-size-value">80px</span>
+                                </div>
+                                <input type="range" id="db-input-photoSize" min="50" max="150" value="80" step="5" style="width:100%; height:4px; cursor:pointer; accent-color:var(--app-accent);">
+                            </div>
+                            <div class="field-full checkbox-group" style="display:flex; align-items:center; margin-top:0.5rem;">
+                                <input type="checkbox" id="db-input-includePhoto" checked style="width:auto; margin-right:0.5rem; cursor:pointer;">
+                                <label for="db-input-includePhoto" style="display:inline; text-transform:none; font-weight:normal; margin-bottom:0; cursor:pointer;">
+                                    Include Profile Photo on Resume Sheet
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab 2: Reset Password -->
+                    <div class="modal-tab-content" id="tab-security">
+                        <div class="form-grid">
+                            <div class="field-full">
+                                <label for="db-input-oldPass">Current Password</label>
+                                <input type="password" id="db-input-oldPass" placeholder="••••••••">
+                            </div>
+                            <div class="field-full">
+                                <label for="db-input-newPass">New Password</label>
+                                <input type="password" id="db-input-newPass" placeholder="Enter new password">
+                                
+                                <!-- Password Strength Meter -->
+                                <div class="strength-meter-wrap">
+                                    <div class="strength-bar-bg">
+                                        <div class="strength-bar-fill" id="strength-fill"></div>
+                                    </div>
+                                    <span class="strength-label" id="strength-label">Password Strength: None</span>
+                                </div>
+                                <ul class="strength-checklist">
+                                    <li id="rule-length">At least 8 characters</li>
+                                    <li id="rule-casing">Contains uppercase & lowercase</li>
+                                    <li id="rule-number">Contains a number (0-9)</li>
+                                    <li id="rule-special">Contains a special character</li>
+                                </ul>
+                            </div>
+                            <div class="field-full">
+                                <label for="db-input-confirmPass">Confirm New Password</label>
+                                <input type="password" id="db-input-confirmPass" placeholder="Re-enter new password">
+                                <span class="validation-msg" id="password-match-msg" style="display:block; font-size:0.75rem; margin-top:0.25rem; font-weight:600;"></span>
+                            </div>
+                        </div>
+                        <button id="btn-save-password" class="btn btn-primary" style="margin-top: 1rem;" disabled>Reset Password</button>
+                    </div>
+                    
+                    <!-- Tab 3: Account Stats -->
+                    <div class="modal-tab-content" id="tab-stats">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-number">Pro Active</span>
+                                <span class="stat-label">Membership Status</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" id="stat-experience-count">0</span>
+                                <span class="stat-label">Work Experience Entries</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" id="stat-project-count">0</span>
+                                <span class="stat-label">Projects Created</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-number" id="stat-save-date">Just Now</span>
+                                <span class="stat-label">Last Saved Session</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button id="btn-close-dashboard-cancel" class="btn btn-secondary">Close</button>
+                <button id="btn-save-dashboard" class="btn btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification for Saving -->
+    <div id="toast-save" class="toast-notification">
+        <span class="toast-icon">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </span>
+        <span id="toast-message">Resume changes saved successfully!</span>
+    </div>
+
+
+
+    <!-- AI Career Coach Chat Assistant Widget -->
+    <div id="chat-assistant-widget" class="chat-widget-container">
+        <!-- Floating Action Button (FAB) -->
+        <button id="chat-widget-toggle" class="chat-fab" title="Open Career Coach Chat">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="chat-badge"></span>
+        </button>
+
+        <!-- Collapsible Chat Window Panel -->
+        <div id="chat-widget-panel" class="chat-panel">
+            <!-- Header -->
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-status-dot"></div>
+                    <span class="chat-header-title">Feedback Assistant</span>
+                </div>
+                <button id="btn-close-chat" class="btn-close-chat" title="Close Panel">×</button>
+            </div>
+
+            <!-- Messages List -->
+            <div id="chat-messages-container" class="chat-messages-container">
+                <div class="chat-message assistant">
+                    <div class="message-content">
+                        Hello! I am your Feedback Assistant. 😊<br><br>
+                        Could you take a quick moment to review our Resume Creator? Your ratings and feedback help us build a better tool!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predefined Suggestion Chips -->
+            <div class="chat-suggestions">
+                <button type="button" class="chat-chip" id="chip-submit-review">✍️ Submit a Review</button>
+                <button type="button" class="chat-chip" id="chip-view-reviews">📋 View All Reviews</button>
+                <button type="button" class="chat-chip" id="chip-what-is-this">❓ What is this?</button>
+            </div>
+
+            <!-- Input Footer Form -->
+            <form id="chat-input-form" class="chat-footer-form">
+                <input type="text" id="chat-input-text" placeholder="Type a message or ask a question..." required autocomplete="off">
+                <button type="submit" id="btn-send-message" class="btn-send-message" title="Send Message">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
